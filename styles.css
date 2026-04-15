@@ -1,0 +1,356 @@
+:root {
+  color-scheme: light;
+  --bg: #0b1220;
+  --card: #0f1a33;
+  --text: #e8eefc;
+  --muted: #b6c5ee;
+  --line: rgba(255, 255, 255, 0.12);
+  --primary: #5b8cff;
+  --primary-2: #3a6cff;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial, "Apple Color Emoji",    "Segoe UI Emoji";
+  background: #1a3b7a;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.95em;
+  color: #d7e3ff;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #111;
+  transform: translateY(-140%);
+  transition: transform 0.15s ease;
+  z-index: 9999;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.header {
+  padding: 28px 18px 18px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.main {
+  padding: 0 18px 40px;
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--card), #000 8%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  padding: 16px;
+}
+
+.h1 {
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+  font-size: 22px;
+}
+.h2 {
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+  font-size: 18px;
+}
+.h3 {
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-size: 16px;
+}
+.sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.p {
+  margin: 0 0 12px;
+  color: color-mix(in oklab, var(--text), #fff 2%);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid color-mix(in oklab, var(--primary), #fff 10%);
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(91, 140, 255, 0.22);
+}
+.btn:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 2px;
+}
+.btn:hover {
+  filter: brightness(1.05);
+}
+.btn--ghost {
+  background: transparent;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+}
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.icon-btn:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 2px;
+}
+
+.link {
+  color: #bcd0ff;
+}
+.link:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Modal (dimmed) */
+.modal[hidden] {
+  display: none;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+.modal__panel {
+  position: relative;
+  width: min(560px, calc(100% - 32px));
+  margin: 10vh auto 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--card), #000 18%);
+  box-shadow: var(--shadow);
+  padding: 14px 14px 16px;
+}
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/* Popover (non-modal) */
+.toggle-wrap {
+  position: relative;
+  display: inline-block;
+}
+.popover[hidden] {
+  display: none;
+}
+.popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: min(360px, calc(100vw - 36px));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--card), #000 14%);
+  box-shadow: var(--shadow);
+  padding: 12px;
+}
+.popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/* Accordion */
+.accordion {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--card), #000 10%);
+}
+.accordion__item + .accordion__item {
+  border-top: 1px solid var(--line);
+}
+.accordion__heading {
+  margin: 0;
+}
+.accordion__trigger {
+  width: 100%;
+  text-align: left;
+  padding: 12px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.accordion__trigger::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid color-mix(in oklab, var(--muted), #fff 10%);
+  border-bottom: 2px solid color-mix(in oklab, var(--muted), #fff 10%);
+  transform: rotate(45deg);
+  transition: transform 0.14s ease;
+  flex: 0 0 auto;
+}
+.accordion__trigger[aria-expanded="true"]::after {
+  transform: rotate(-135deg);
+}
+.accordion__trigger:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.accordion__trigger:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: -3px;
+}
+.accordion__panel {
+  padding: 0 12px 12px;
+}
+.accordion__panel[hidden] {
+  display: none;
+}
+
+/* Tabs */
+.tabs {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--card), #000 10%);
+}
+.tabs__list {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+.tabs__tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.tabs__tab[aria-selected="true"] {
+  color: var(--text);
+  border-color: color-mix(in oklab, var(--primary), #fff 10%);
+  background: color-mix(in oklab, var(--primary), #000 70%);
+}
+.tabs__tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.tabs__tab:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 2px;
+}
+.tabs__panel {
+  padding: 12px;
+}
+.tabs__panel[hidden] {
+  display: none;
+}
+
+/* Radio-tabs tweaks (same visuals, different ARIA semantics) */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.radio-tabs__list {
+  margin: 0;
+  min-inline-size: 0;
+  border: 0;
+}
+
+.radio-tabs__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* label is styled as the "tab" */
+.radio-tabs__input:checked + .radio-tabs__label {
+  color: var(--text);
+  border-color: color-mix(in oklab, var(--primary), #fff 10%);
+  background: color-mix(in oklab, var(--primary), #000 70%);
+}
+
+.radio-tabs__input:focus-visible + .radio-tabs__label {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 2px;
+}
