@@ -13,7 +13,8 @@
       <h1 class="h1">접근성 UI 예제</h1>
       <p class="sub">
         - 레이어팝업: 모달(<code>aria-modal="true"</code>) / 토글(비모달)<br />
-        - 아코디언: <code>aria-expanded</code> + <code>aria-controls</code>, ↑/↓/Home/End 이동
+        - 아코디언: <code>aria-expanded</code> + <code>aria-controls</code><br />
+        - 드롭다운: <code>aria-haspopup="listbox"</code> + <code>role="listbox"</code> / <code>role="option"</code>
       </p>
     </header>
 
@@ -49,7 +50,7 @@
 
       <section class="card">
         <h2 class="h2">아코디언 UI (접근성 포함)</h2>
-        <p class="p">헤더는 <code>button</code>으로 만들고, <code>aria-expanded</code>/<code>aria-controls</code>로 패널과 연결합니다. 패널은 <code>role="region"</code> + <code>aria-labelledby</code>로 제목을 참조합니다. ↑/↓/Home/End 키로 헤더 간 이동이 가능합니다.</p>
+        <p class="p">헤더는 <code>button</code>으로 만들고, <code>aria-expanded</code>/<code>aria-controls</code>로 패널과 연결합니다. 패널은 <code>role="region"</code> + <code>aria-labelledby</code>로 제목을 참조합니다.</p>
 
         <div class="accordion">
           <div class="accordion__item">
@@ -92,7 +93,7 @@
 
       <section class="card">
         <h2 class="h2">탭 UI (접근성 포함)</h2>
-        <p class="p"><code>role="tablist"</code> / <code>role="tab"</code> / <code>role="tabpanel"</code> 구조를 사용합니다. ←/→/Home/End로 탭 간 이동이 가능하고, 선택된 탭은 <code>aria-selected</code>로 표시됩니다.</p>
+        <p class="p"><code>role="tablist"</code> / <code>role="tab"</code> / <code>role="tabpanel"</code> 구조를 사용합니다. ←/→/Home/End는 탭 사이로 포커스만 옮기고, Enter 또는 Space로 그때 포커스가 있는 탭을 활성화합니다. 선택된 탭은 <code>aria-selected</code>로 표시됩니다.</p>
 
         <div class="tabs">
           <div class="tabs__list" role="tablist" aria-label="상품 정보 탭">
@@ -128,7 +129,7 @@
 
       <section class="card">
         <h2 class="h2">탭 UI (라디오 버튼 스타일 케이스)</h2>
-        <p class="p">“탭처럼 보이지만 의미는 단일 선택 옵션”인 경우, 탭 패턴(<code>role="tab"</code>) 대신 네이티브 <code>&lt;input type="radio"&gt;</code>를 쓰는 편이 자연스러운 케이스가 있습니다. 이 예제는 라디오 선택에 따라 아래 패널을 바꾸도록 구성했습니다. (방향키 이동은 브라우저 기본 동작)</p>
+        <p class="p">“탭처럼 보이지만 의미는 단일 선택 옵션”인 경우, 탭 패턴(<code>role="tab"</code>) 대신 네이티브 <code>&lt;input type="radio"&gt;</code>를 쓰는 편이 자연스러운 케이스가 있습니다. 위 탭 예제와 같이 ←/→/↑/↓/Home/End는 옵션 사이로 포커스만 옮기고, Enter 또는 Space로 선택·패널 전환이 일어납니다. 마우스로 라벨을 누르면 즉시 선택됩니다.</p>
 
         <div class="tabs radio-tabs">
           <fieldset class="tabs__list radio-tabs__list">
@@ -169,6 +170,47 @@
           </div>
         </div>
       </section>
+
+      <section class="card">
+        <h2 class="h2">드롭다운 UI (커스텀 선택, 접근성 포함)</h2>
+        <p class="p">
+          네이티브 <code>&lt;select&gt;</code> 대신 버튼 + <code>role="listbox"</code> 패턴입니다. 버튼에 <code>aria-haspopup="listbox"</code>, <code>aria-expanded</code>,
+          <code>aria-controls</code>를 두고 옵션은 <code>role="option"</code> + <code>aria-selected</code>로 선택 상태를 나타냅니다. 열린 뒤 방향키·Home·End로 옵션을 옮기고 Enter로 확정합니다. Escape로 닫을 수 있고, 바깥을 누르면 목록이 닫힙니다.
+        </p>
+
+        <div class="dropdown" data-dropdown>
+          <label class="dropdown__label" id="dropdown-ship-label" for="dropdown-ship-btn">배송 방법</label>
+          <div class="dropdown__control">
+            <button
+              id="dropdown-ship-btn"
+              class="dropdown__btn"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="dropdown-ship-list"
+              aria-labelledby="dropdown-ship-label dropdown-ship-value"
+            >
+              <span class="dropdown__value" id="dropdown-ship-value">일반 배송 (2–3일)</span>
+            </button>
+            <ul
+              id="dropdown-ship-list"
+              class="dropdown__list"
+              role="listbox"
+              tabindex="-1"
+              aria-labelledby="dropdown-ship-label"
+              hidden
+            >
+              <li class="dropdown__option" role="option" tabindex="-1" aria-selected="true" data-value="standard">일반 배송 (2–3일)</li>
+              <li class="dropdown__option" role="option" tabindex="-1" aria-selected="false" data-value="express">빠른 배송 (1일)</li>
+              <li class="dropdown__option" role="option" tabindex="-1" aria-selected="false" data-value="pickup">매장 픽업</li>
+            </ul>
+          </div>
+          <p class="p dropdown__hint" aria-live="polite">
+            선택 값: <strong class="dropdown__live" data-dropdown-live>standard</strong>
+            <span class="sr-only">(폼 연동 시 서버로 넘길 값 예시입니다.)</span>
+          </p>
+        </div>
+      </section>
     </main>
 
     <!-- 딤드 있는 모달 -->
@@ -179,7 +221,7 @@
           <h2 class="h2" id="modalTitle">모달 제목</h2>
           <button class="icon-btn js-modal-close" type="button" aria-label="모달 닫기">×</button>
         </div>
-        <p class="p" id="modalDesc">여기는 모달 본문입니다. Tab 키로 이동해도 포커스가 모달 안에서만 순환합니다.</p>
+        <p class="p" id="modalDesc">여기는 모달 본문입니다. Tab 키로 이동해도 포커스가 모달 안에만 순환합니다.</p>
         <div class="row">
           <button class="btn btn--ghost" type="button">확인</button>
           <button class="btn js-modal-close" type="button">닫기</button>
