@@ -11,11 +11,6 @@
 
     <header class="header">
       <h1 class="h1">접근성 UI 예제</h1>
-      <p class="sub">
-        - 레이어팝업: 모달(<code>aria-modal="true"</code>) / 토글(비모달)<br />
-        - 아코디언: <code>aria-expanded</code> + <code>aria-controls</code><br />
-        - 드롭다운: <code>aria-haspopup="listbox"</code> + <code>role="listbox"</code> / <code>role="option"</code>
-      </p>
     </header>
 
     <main id="main" class="main">
@@ -173,33 +168,15 @@
 
       <section class="card">
         <h2 class="h2">드롭다운 UI (커스텀 선택, 접근성 포함)</h2>
-        <p class="p">
-          네이티브 <code>&lt;select&gt;</code> 대신 버튼 + <code>role="listbox"</code> 패턴입니다. 버튼에 <code>aria-haspopup="listbox"</code>, <code>aria-expanded</code>,
-          <code>aria-controls</code>를 두고 옵션은 <code>role="option"</code> + <code>aria-selected</code>로 선택 상태를 나타냅니다. 열린 뒤 방향키·Home·End로 옵션을 옮기고 Enter로 확정합니다. Escape로 닫을 수 있고, 바깥을 누르면 목록이 닫힙니다.
-        </p>
+        <p class="p">네이티브 <code>&lt;select&gt;</code> 대신 버튼 + <code>role="listbox"</code> 패턴입니다. 버튼에 <code>aria-haspopup="listbox"</code>, <code>aria-expanded</code>, <code>aria-controls</code>를 두고 옵션은 <code>role="option"</code> + <code>aria-selected</code>로 선택 상태를 나타냅니다. 열린 뒤 방향키·Home·End로 옵션을 옮기고 Enter로 확정합니다. Escape로 닫을 수 있고, 바깥을 누르면 목록이 닫힙니다.</p>
 
         <div class="dropdown" data-dropdown>
           <label class="dropdown__label" id="dropdown-ship-label" for="dropdown-ship-btn">배송 방법</label>
           <div class="dropdown__control">
-            <button
-              id="dropdown-ship-btn"
-              class="dropdown__btn"
-              type="button"
-              aria-haspopup="listbox"
-              aria-expanded="false"
-              aria-controls="dropdown-ship-list"
-              aria-labelledby="dropdown-ship-label dropdown-ship-value"
-            >
+            <button id="dropdown-ship-btn" class="dropdown__btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="dropdown-ship-list" aria-labelledby="dropdown-ship-label dropdown-ship-value">
               <span class="dropdown__value" id="dropdown-ship-value">일반 배송 (2–3일)</span>
             </button>
-            <ul
-              id="dropdown-ship-list"
-              class="dropdown__list"
-              role="listbox"
-              tabindex="-1"
-              aria-labelledby="dropdown-ship-label"
-              hidden
-            >
+            <ul id="dropdown-ship-list" class="dropdown__list" role="listbox" tabindex="-1" aria-labelledby="dropdown-ship-label" hidden>
               <li class="dropdown__option" role="option" tabindex="-1" aria-selected="true" data-value="standard">일반 배송 (2–3일)</li>
               <li class="dropdown__option" role="option" tabindex="-1" aria-selected="false" data-value="express">빠른 배송 (1일)</li>
               <li class="dropdown__option" role="option" tabindex="-1" aria-selected="false" data-value="pickup">매장 픽업</li>
