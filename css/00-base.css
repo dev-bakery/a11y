@@ -1,0 +1,172 @@
+/* 공통 베이스 — 위젯은 항상 이 파일 + css/card-*.css (MODULES.md) */
+:root {
+  --bg: #0b1220;
+  --card: #0f1a33;
+  --text: #e8eefc;
+  --muted: #b6c5ee;
+  --line: rgba(255, 255, 255, 0.12);
+  --primary: #5b8cff;
+  --primary-2: #3a6cff;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial, "Apple Color Emoji",    "Segoe UI Emoji";
+  background: #1a3b7a;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.95em;
+  color: #d7e3ff;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #111;
+  transform: translateY(-140%);
+  transition: transform 0.15s ease;
+  z-index: 9999;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.header {
+  padding: 28px 18px 18px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.main {
+  padding: 0 18px 40px;
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--card), #000 8%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  padding: 16px;
+}
+
+.h1 {
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+  font-size: 22px;
+}
+.title__heading2 {
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+  font-size: 18px;
+}
+.title__heading3 {
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-size: 16px;
+}
+.sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.titie__sub {
+  margin: 0 0 12px;
+  color: color-mix(in oklab, var(--text), #fff 2%);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.button {
+  appearance: none;
+  border: 1px solid color-mix(in oklab, var(--primary), #fff 10%);
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(91, 140, 255, 0.22);
+}
+.button:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 2px;
+}
+.button:hover {
+  filter: brightness(1.05);
+}
+.button__dark {
+  background: transparent;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+}
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.icon-btn:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 2px;
+}
+
+.link {
+  color: #bcd0ff;
+}
+.link:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* 공통: 스크린리더 전용 숨김 (여러 카드에서 재사용) */
+.for-a11y {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

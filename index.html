@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>레이어팝업 접근성 예제</title>
+    <!-- 스타일: styles.css = 공통(css/00-base) + 위젯별 css/card-*.css (@import). 복사 가이드는 MODULES.md -->
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -15,27 +16,27 @@
 
     <main id="main" class="main">
       <section class="card">
-        <h2 class="h2">레이어팝업 UI (딤드 모달 / 토글형)</h2>
-        <p class="p">딤드 있는 모달 타입과 딤드 없는 토글(팝오버) 타입 두 가지 예제입니다.</p>
+        <h2 class="title__heading2">레이어팝업 UI (딤드 모달 / 토글형)</h2>
+        <p class="titie__sub">딤드 있는 모달 타입과 딤드 없는 토글(팝오버) 타입 두 가지 예제입니다.</p>
 
-        <h3 class="h3">1) 딤드 있는 모달 타입</h3>
-        <p class="p">버튼으로 열고, 닫기 버튼/딤드 클릭/ESC로 닫힙니다. 열린 동안 포커스는 모달 안에 머뭅니다.</p>
-        <button class="btn js-modal-open" type="button" aria-haspopup="dialog" aria-controls="modal-demo">모달 열기</button>
+        <h3 class="title__heading3">1) 딤드 있는 모달 타입</h3>
+        <p class="titie__sub">버튼으로 열고, 닫기 버튼/딤드 클릭/ESC로 닫힙니다. 열린 동안 포커스는 모달 안에 머뭅니다.</p>
+        <button class="button js-modal-open" type="button" aria-haspopup="dialog" aria-controls="modal-demo">모달 열기</button>
       </section>
 
       <section class="card">
-        <h3 class="h3">2) 딤드 없는 토글(팝오버) 타입</h3>
-        <p class="p">토글 버튼에 <code>aria-expanded</code>를 반영합니다. 팝오버는 <code>role="dialog"</code>이지만 <code>aria-modal</code>은 사용하지 않습니다(비모달).</p>
+        <h3 class="title__heading3">2) 딤드 없는 토글(팝오버) 타입</h3>
+        <p class="titie__sub">토글 버튼에 <code>aria-expanded</code>를 반영합니다. 팝오버는 <code>role="dialog"</code>이지만 <code>aria-modal</code>은 사용하지 않습니다(비모달).</p>
 
-        <div class="toggle-wrap">
-          <button id="helpToggle" class="btn js-popover-toggle" type="button" aria-expanded="false" aria-controls="popover-help">도움말 열기/닫기</button>
+        <div class="box__a11y-toggle">
+          <button id="helpToggle" class="button js-popover-toggle" type="button" aria-expanded="false" aria-controls="popover-help">도움말 열기/닫기</button>
 
-          <div id="popover-help" class="popover" role="dialog" aria-modal="false" aria-labelledby="popoverTitle" aria-describedby="popoverDesc" hidden>
-            <div class="popover__head">
-              <h3 class="h3" id="popoverTitle">도움말</h3>
+          <div id="popover-help" class="box__popover" role="dialog" aria-modal="false" aria-labelledby="popoverTitle" aria-describedby="popoverDesc" hidden>
+            <div class="box__popover-title">
+              <h3 class="title__heading3" id="popoverTitle">도움말</h3>
               <button class="icon-btn js-popover-close" type="button" aria-label="도움말 닫기">×</button>
             </div>
-            <p class="p" id="popoverDesc">딤드 없는 토글형 레이어입니다. 바깥 클릭 또는 ESC로 닫을 수 있어요.</p>
+            <p class="titie__sub" id="popoverDesc">딤드 없는 토글형 레이어입니다. 바깥 클릭 또는 ESC로 닫을 수 있어요.</p>
             <div class="row">
               <a class="link" href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" target="_blank" rel="noreferrer"> WAI-ARIA 다이얼로그 패턴 참고 </a>
             </div>
@@ -44,8 +45,8 @@
       </section>
 
       <section class="card">
-        <h2 class="h2">아코디언 UI (접근성 포함)</h2>
-        <p class="p">헤더는 <code>button</code>으로 만들고, <code>aria-expanded</code>/<code>aria-controls</code>로 패널과 연결합니다. 패널은 <code>role="region"</code> + <code>aria-labelledby</code>로 제목을 참조합니다.</p>
+        <h2 class="title__heading2">아코디언 UI (접근성 포함)</h2>
+        <p class="titie__sub">헤더는 <code>button</code>으로 만들고, <code>aria-expanded</code>/<code>aria-controls</code>로 패널과 연결합니다. 패널은 <code>role="region"</code> + <code>aria-labelledby</code>로 제목을 참조합니다.</p>
 
         <div class="accordion">
           <div class="accordion__item">
@@ -53,7 +54,7 @@
               <button id="acc-btn-1" class="accordion__trigger" type="button" aria-expanded="false" aria-controls="acc-panel-1">배송 안내</button>
             </h3>
             <div id="acc-panel-1" class="accordion__panel" role="region" aria-labelledby="acc-btn-1" hidden>
-              <p class="p">주문 확인 후 1–2일 내 출고됩니다. 도서/가구 등 일부 상품은 배송 일정이 다를 수 있어요.</p>
+              <p class="titie__sub">주문 확인 후 1–2일 내 출고됩니다. 도서/가구 등 일부 상품은 배송 일정이 다를 수 있어요.</p>
               <div class="row">
                 <a class="link" href="#" onclick="return false;">배송 정책 보기</a>
               </div>
@@ -65,9 +66,9 @@
               <button id="acc-btn-2" class="accordion__trigger" type="button" aria-expanded="false" aria-controls="acc-panel-2">반품/환불</button>
             </h3>
             <div id="acc-panel-2" class="accordion__panel" role="region" aria-labelledby="acc-btn-2" hidden>
-              <p class="p">상품 수령 후 7일 이내 신청 가능합니다. 훼손/사용 흔적이 있는 경우 반품이 제한될 수 있습니다.</p>
+              <p class="titie__sub">상품 수령 후 7일 이내 신청 가능합니다. 훼손/사용 흔적이 있는 경우 반품이 제한될 수 있습니다.</p>
               <div class="row">
-                <button class="btn btn--ghost" type="button">환불 절차</button>
+                <button class="button button__dark" type="button">환불 절차</button>
               </div>
             </div>
           </div>
@@ -77,9 +78,9 @@
               <button id="acc-btn-3" class="accordion__trigger" type="button" aria-expanded="false" aria-controls="acc-panel-3">고객센터</button>
             </h3>
             <div id="acc-panel-3" class="accordion__panel" role="region" aria-labelledby="acc-btn-3" hidden>
-              <p class="p">평일 09:00–18:00 (점심 12:00–13:00) 운영합니다.</p>
+              <p class="titie__sub">평일 09:00–18:00 (점심 12:00–13:00) 운영합니다.</p>
               <div class="row">
-                <button class="btn" type="button">문의하기</button>
+                <button class="button" type="button">문의하기</button>
               </div>
             </div>
           </div>
@@ -87,125 +88,170 @@
       </section>
 
       <section class="card">
-        <h2 class="h2">탭 UI (접근성 포함)</h2>
-        <p class="p"><code>role="tablist"</code> / <code>role="tab"</code> / <code>role="tabpanel"</code> 구조를 사용합니다. ←/→/Home/End는 탭 사이로 포커스만 옮기고, Enter 또는 Space로 그때 포커스가 있는 탭을 활성화합니다. 선택된 탭은 <code>aria-selected</code>로 표시됩니다.</p>
+        <h2 class="title__heading2">탭 UI (접근성 포함)</h2>
+        <p class="titie__sub"><code>role="tablist"</code> / <code>role="tab"</code> / <code>role="tabpanel"</code> 구조를 사용합니다. ←/→/Home/End는 탭 사이로 포커스만 옮기고, Enter 또는 Space로 그때 포커스가 있는 탭을 활성화합니다. 선택된 탭은 <code>aria-selected</code>로 표시됩니다.</p>
 
-        <div class="tabs">
-          <div class="tabs__list" role="tablist" aria-label="상품 정보 탭">
-            <button id="tab-1" class="tabs__tab" type="button" role="tab" aria-selected="true" aria-controls="panel-1" tabindex="0">상세</button>
-            <button id="tab-2" class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">리뷰</button>
-            <button id="tab-3" class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">문의</button>
+        <div class="box__a11y-tab">
+          <div class="box__tabs" role="tablist" aria-label="상품 정보 탭">
+            <button id="tab-1" class="button__tab" type="button" role="tab" aria-selected="true" aria-controls="panel-1" tabindex="0">상세</button>
+            <button id="tab-2" class="button__tab" type="button" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">리뷰</button>
+            <button id="tab-3" class="button__tab" type="button" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">문의</button>
           </div>
 
-          <div id="panel-1" class="tabs__panel" role="tabpanel" tabindex="0" aria-labelledby="tab-1">
-            <p class="p">상품의 주요 특징과 구성품 정보를 확인할 수 있습니다.</p>
+          <div id="panel-1" class="box__tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-1">
+            <p class="titie__sub">상품의 주요 특징과 구성품 정보를 확인할 수 있습니다.</p>
             <div class="row">
-              <button class="btn btn--ghost" type="button">구성 보기</button>
-              <button class="btn" type="button">구매하기</button>
+              <button class="button button__dark" type="button">구성 보기</button>
+              <button class="button" type="button">구매하기</button>
             </div>
           </div>
 
-          <div id="panel-2" class="tabs__panel" role="tabpanel" tabindex="0" aria-labelledby="tab-2" hidden>
-            <p class="p">리뷰 요약을 제공합니다. 실제 서비스라면 목록/필터 등을 넣을 수 있어요.</p>
+          <div id="panel-2" class="box__tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-2" hidden>
+            <p class="titie__sub">리뷰 요약을 제공합니다. 실제 서비스라면 목록/필터 등을 넣을 수 있어요.</p>
             <div class="row">
-              <button class="btn" type="button">리뷰 작성</button>
+              <button class="button" type="button">리뷰 작성</button>
             </div>
           </div>
 
-          <div id="panel-3" class="tabs__panel" role="tabpanel" tabindex="0" aria-labelledby="tab-3" hidden>
-            <p class="p">자주 묻는 질문과 답변을 모아두는 영역입니다.</p>
+          <div id="panel-3" class="box__tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-3" hidden>
+            <p class="titie__sub">자주 묻는 질문과 답변을 모아두는 영역입니다.</p>
             <div class="row">
-              <button class="btn btn--ghost" type="button">FAQ 보기</button>
-              <button class="btn" type="button">문의하기</button>
+              <button class="button button__dark" type="button">FAQ 보기</button>
+              <button class="button" type="button">문의하기</button>
             </div>
           </div>
         </div>
       </section>
 
       <section class="card">
-        <h2 class="h2">탭 UI (라디오 버튼 스타일 케이스)</h2>
-        <p class="p">“탭처럼 보이지만 의미는 단일 선택 옵션”인 경우, 탭 패턴(<code>role="tab"</code>) 대신 네이티브 <code>&lt;input type="radio"&gt;</code>를 쓰는 편이 자연스러운 케이스가 있습니다. 위 탭 예제와 같이 ←/→/↑/↓/Home/End는 옵션 사이로 포커스만 옮기고, Enter 또는 Space로 선택·패널 전환이 일어납니다. 마우스로 라벨을 누르면 즉시 선택됩니다.</p>
+        <h2 class="title__heading2">탭 UI (라디오 버튼 스타일 케이스)</h2>
+        <p class="titie__sub">“탭처럼 보이지만 의미는 단일 선택 옵션”인 경우, 탭 패턴(<code>role="tab"</code>) 대신 네이티브 <code>&lt;input type="radio"&gt;</code>를 쓰는 편이 자연스러운 케이스가 있습니다. 위 탭 예제와 같이 ←/→/↑/↓/Home/End는 옵션 사이로 포커스만 옮기고, Enter 또는 Space로 선택·패널 전환이 일어납니다. 마우스로 라벨을 누르면 즉시 선택됩니다.</p>
 
-        <div class="tabs radio-tabs">
-          <fieldset class="tabs__list radio-tabs__list">
-            <legend class="sr-only">요금제 선택</legend>
+        <div class="box__a11y-tab">
+          <fieldset class="box__tabs box__tabs-radio">
+            <legend class="for-a11y">요금제 선택</legend>
 
-            <input id="plan-radio-1" class="radio-tabs__input" type="radio" name="plan" value="basic" checked aria-controls="plan-panel-1" />
-            <label class="tabs__tab radio-tabs__label" for="plan-radio-1">베이직</label>
+            <input id="plan-radio-1" class="form__input" type="radio" name="plan" value="basic" checked aria-controls="plan-panel-1" />
+            <label class="button__tab text__label" for="plan-radio-1">베이직</label>
 
-            <input id="plan-radio-2" class="radio-tabs__input" type="radio" name="plan" value="pro" aria-controls="plan-panel-2" />
-            <label class="tabs__tab radio-tabs__label" for="plan-radio-2">프로</label>
+            <input id="plan-radio-2" class="form__input" type="radio" name="plan" value="pro" aria-controls="plan-panel-2" />
+            <label class="button__tab text__label" for="plan-radio-2">프로</label>
 
-            <input id="plan-radio-3" class="radio-tabs__input" type="radio" name="plan" value="team" aria-controls="plan-panel-3" />
-            <label class="tabs__tab radio-tabs__label" for="plan-radio-3">팀</label>
+            <input id="plan-radio-3" class="form__input" type="radio" name="plan" value="team" aria-controls="plan-panel-3" />
+            <label class="button__tab text__label" for="plan-radio-3">팀</label>
           </fieldset>
 
-          <div id="plan-panel-1" class="tabs__panel" role="region" aria-labelledby="plan-radio-1" tabindex="0">
-            <p class="p">가벼운 사용을 위한 요금제입니다.</p>
+          <div id="plan-panel-1" class="box__tab-panel" role="region" aria-labelledby="plan-radio-1" tabindex="0">
+            <p class="titie__sub">가벼운 사용을 위한 요금제입니다.</p>
             <div class="row">
               <span class="sub">월 9,900원</span>
-              <button class="btn" type="button">베이직 선택</button>
+              <button class="button" type="button">베이직 선택</button>
             </div>
           </div>
 
-          <div id="plan-panel-2" class="tabs__panel" role="region" aria-labelledby="plan-radio-2" tabindex="0" hidden>
-            <p class="p">개인 생산성을 위한 고급 기능이 포함됩니다.</p>
+          <div id="plan-panel-2" class="box__tab-panel" role="region" aria-labelledby="plan-radio-2" tabindex="0" hidden>
+            <p class="titie__sub">개인 생산성을 위한 고급 기능이 포함됩니다.</p>
             <div class="row">
               <span class="sub">월 19,900원</span>
-              <button class="btn" type="button">프로 선택</button>
+              <button class="button" type="button">프로 선택</button>
             </div>
           </div>
 
-          <div id="plan-panel-3" class="tabs__panel" role="region" aria-labelledby="plan-radio-3" tabindex="0" hidden>
-            <p class="p">팀 협업 기능과 관리자 옵션이 포함됩니다.</p>
+          <div id="plan-panel-3" class="box__tab-panel" role="region" aria-labelledby="plan-radio-3" tabindex="0" hidden>
+            <p class="titie__sub">팀 협업 기능과 관리자 옵션이 포함됩니다.</p>
             <div class="row">
               <span class="sub">월 39,900원</span>
-              <button class="btn" type="button">팀 선택</button>
+              <button class="button" type="button">팀 선택</button>
             </div>
           </div>
         </div>
       </section>
 
       <section class="card">
-        <h2 class="h2">드롭다운 UI (커스텀 선택, 접근성 포함)</h2>
-        <p class="p">네이티브 <code>&lt;select&gt;</code> 대신 버튼 + <code>role="listbox"</code> 패턴입니다. 버튼에 <code>aria-haspopup="listbox"</code>, <code>aria-expanded</code>, <code>aria-controls</code>를 두고 옵션은 <code>role="option"</code> + <code>aria-selected</code>로 선택 상태를 나타냅니다. 열린 뒤 방향키·Home·End로 옵션을 옮기고 Enter로 확정합니다. Escape로 닫을 수 있고, 바깥을 누르면 목록이 닫힙니다.</p>
+        <h2 class="title__heading2">드롭다운 UI (커스텀 선택, 접근성 포함)</h2>
+        <p class="titie__sub">네이티브 <code>&lt;select&gt;</code> 대신 버튼 + <code>role="listbox"</code> 패턴입니다. 버튼에 <code>aria-haspopup="listbox"</code>, <code>aria-expanded</code>, <code>aria-controls</code>를 두고 옵션은 <code>role="option"</code> + <code>aria-selected</code>로 선택 상태를 나타냅니다. 열린 뒤 방향키·Home·End로 옵션을 옮기고 Enter로 확정합니다. Escape로 닫을 수 있고, 바깥을 누르면 목록이 닫힙니다.</p>
 
-        <div class="dropdown" data-dropdown>
-          <label class="dropdown__label" id="dropdown-ship-label" for="dropdown-ship-btn">배송 방법</label>
-          <div class="dropdown__control">
-            <button id="dropdown-ship-btn" class="dropdown__btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="dropdown-ship-list" aria-labelledby="dropdown-ship-label dropdown-ship-value">
-              <span class="dropdown__value" id="dropdown-ship-value">일반 배송 (2–3일)</span>
+        <div class="box__a11y-dropdown" data-dropdown>
+          <label class="text__label" id="dropdown-ship-label" for="button">배송 방법</label>
+          <div class="box__dropdown-control">
+            <button id="button" class="button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="dropdown-ship-list" aria-labelledby="dropdown-ship-label dropdown-ship-value">
+              <span class="text__value" id="dropdown-ship-value">일반 배송 (2–3일)</span>
             </button>
-            <ul id="dropdown-ship-list" class="dropdown__list" role="listbox" tabindex="-1" aria-labelledby="dropdown-ship-label" hidden>
-              <li class="dropdown__option" role="option" tabindex="-1" aria-selected="true" data-value="standard">일반 배송 (2–3일)</li>
-              <li class="dropdown__option" role="option" tabindex="-1" aria-selected="false" data-value="express">빠른 배송 (1일)</li>
-              <li class="dropdown__option" role="option" tabindex="-1" aria-selected="false" data-value="pickup">매장 픽업</li>
+            <ul id="dropdown-ship-list" class="list__dropdown" role="listbox" tabindex="-1" aria-labelledby="dropdown-ship-label" hidden>
+              <li class="list-item" role="option" tabindex="-1" aria-selected="true" data-value="standard">일반 배송 (2–3일)</li>
+              <li class="list-item" role="option" tabindex="-1" aria-selected="false" data-value="express">빠른 배송 (1일)</li>
+              <li class="list-item" role="option" tabindex="-1" aria-selected="false" data-value="pickup">매장 픽업</li>
             </ul>
           </div>
-          <p class="p dropdown__hint" aria-live="polite">
+          <p class="titie__sub dropdown__hint" aria-live="polite">
             선택 값: <strong class="dropdown__live" data-dropdown-live>standard</strong>
-            <span class="sr-only">(폼 연동 시 서버로 넘길 값 예시입니다.)</span>
+            <span class="for-a11y">(폼 연동 시 서버로 넘길 값 예시입니다.)</span>
           </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="title__heading2">게이지·진행률 UI (접근성 포함)</h2>
+        <p class="titie__sub">작업 완료 비율에는 <code>&lt;progress&gt;</code>, “지금 값이 구간에서 어디쯤인지”에는 <code>&lt;meter&gt;</code>가 HTML에 기본 의미를 갖습니다. 라벨은 <code>for</code>로 연결하고, 값이 자주 바뀔 때는 <strong>progressbar 밖</strong>에 <code>aria-live="polite"</code>를 두는 편이 중복 알림을 줄이기에 안전합니다. 픽셀 단위 UI가 필요하면 아래처럼 <code>role="progressbar"</code> 커스텀도 흔합니다.</p>
+
+        <h3 class="title__heading3">1) 네이티브 진행률 (<code>&lt;progress&gt;</code>)</h3>
+        <p class="titie__sub"><code>max</code>와 <code>value</code>만으로 구간이 정해지며, 요소 안 텍스트는 구형 브라우저용 대체 문구입니다.</p>
+
+        <div class="box__a11y-gauge" data-gauge-progress>
+          <label class="text__label" for="gauge-upload">업로드 진행률</label>
+          <progress id="gauge-upload" class="box__gauge-bar" max="100" value="40">40%</progress>
+          <p class="titie__sub box__gauge-live" aria-live="polite"><span data-gauge-live>현재 40%</span></p>
+          <div class="row">
+            <button type="button" class="button button__dark" data-gauge-set="0">0%</button>
+            <button type="button" class="button button__dark" data-gauge-set="40">40%</button>
+            <button type="button" class="button button__dark" data-gauge-set="75">75%</button>
+            <button type="button" class="button button__dark" data-gauge-set="100">100%</button>
+          </div>
+        </div>
+
+        <h3 class="title__heading3">2) 커스텀 진행률 (<code>role="progressbar"</code> + <code>image__value</code>)</h3>
+        <p class="titie__sub">실제 수치(예: 바이트)는 <code>aria-valuenow</code> / <code>aria-valuemin</code> / <code>aria-valuemax</code>에 두고, 스크린 리더에 읽힐 문장은 <code>aria-valuetext</code>에 넣습니다. 채움 폭은 <code>width</code>와 값을 함께 맞춥니다. <code>aria-live</code>는 보통 이 박스의 <strong>별도 문장</strong>에 두고, <code>role="progressbar"</code> 요소 자체에는 두지 않는 것을 권장합니다.</p>
+
+        <div class="box__a11y-gauge" data-gauge-custom>
+          <label class="text__label" for="gauge-custom-bar">업로드된 용량</label>
+          <div class="box__gauge-bar">
+            <div id="gauge-custom-bar" class="image__value" role="progressbar" aria-valuemin="0" aria-valuemax="15000" aria-valuenow="8200" aria-valuetext="54%" style="width: 54%;"></div>
+          </div>
+          <p class="titie__sub box__gauge-live" aria-live="polite"><span data-gauge-custom-live>8,200 / 15,000바이트 (약 55%)</span></p>
+          <div class="row">
+            <button type="button" class="button button__dark" data-gauge-custom-set="0">0</button>
+            <button type="button" class="button button__dark" data-gauge-custom-set="4100">4,100</button>
+            <button type="button" class="button button__dark" data-gauge-custom-set="8200">8,200</button>
+            <button type="button" class="button button__dark" data-gauge-custom-set="12000">12,000</button>
+            <button type="button" class="button button__dark" data-gauge-custom-set="15000">15,000</button>
+          </div>
         </div>
       </section>
     </main>
 
     <!-- 딤드 있는 모달 -->
-    <div id="modal-demo" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" hidden tabindex="-1">
-      <div class="modal__backdrop js-modal-backdrop"></div>
-      <div class="modal__panel" role="document">
-        <div class="modal__head">
-          <h2 class="h2" id="modalTitle">모달 제목</h2>
+    <div id="modal-demo" class="box__a11y-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" hidden tabindex="-1">
+      <div class="box__modal-backdrop js-modal-backdrop"></div>
+      <div class="box__modal-panel" role="document">
+        <div class="box__modal-head">
+          <h2 class="title__heading2" id="modalTitle">모달 제목</h2>
           <button class="icon-btn js-modal-close" type="button" aria-label="모달 닫기">×</button>
         </div>
-        <p class="p" id="modalDesc">여기는 모달 본문입니다. Tab 키로 이동해도 포커스가 모달 안에만 순환합니다.</p>
+        <p class="titie__sub" id="modalDesc">여기는 모달 본문입니다. Tab 키로 이동해도 포커스가 모달 안에만 순환합니다.</p>
         <div class="row">
-          <button class="btn btn--ghost" type="button">확인</button>
-          <button class="btn js-modal-close" type="button">닫기</button>
+          <button class="button button__dark" type="button">확인</button>
+          <button class="button js-modal-close" type="button">닫기</button>
         </div>
       </div>
     </div>
 
-    <script src="./popup.js" defer></script>
+    <!-- 스크립트: 위젯별 js/card-*.js 만 로드하면 됨(각 파일이 유틸 포함·단독 동작). 목록은 MODULES.md -->
+    <script src="./js/card-modal.js" defer></script>
+    <script src="./js/card-popover.js" defer></script>
+    <script src="./js/card-accordion.js" defer></script>
+    <script src="./js/card-tabs.js" defer></script>
+    <script src="./js/card-tabs-radio.js" defer></script>
+    <script src="./js/card-dropdown.js" defer></script>
+    <script src="./js/card-gauge.js" defer></script>
   </body>
 </html>

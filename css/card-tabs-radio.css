@@ -1,0 +1,25 @@
+/* 카드: 라디오 탭 — .box__tabs-radio, .form__input (+ card-tabs.css와 함께 사용) */
+.box__tabs-radio {
+  margin: 0;
+  min-inline-size: 0;
+  border: 0;
+}
+
+.form__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.form__input:checked + .text__label {
+  color: var(--text);
+  border-color: color-mix(in oklab, var(--primary), #fff 10%);
+  background: color-mix(in oklab, var(--primary), #000 70%);
+}
+
+.form__input:focus-visible + .text__label {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 2px;
+}

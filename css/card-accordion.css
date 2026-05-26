@@ -1,0 +1,54 @@
+/* 카드: 아코디언 — .accordion */
+.accordion {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--card), #000 10%);
+}
+.accordion__item + .accordion__item {
+  border-top: 1px solid var(--line);
+}
+.accordion__heading {
+  margin: 0;
+}
+.accordion__trigger {
+  width: 100%;
+  text-align: left;
+  padding: 12px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.accordion__trigger::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid color-mix(in oklab, var(--muted), #fff 10%);
+  border-bottom: 2px solid color-mix(in oklab, var(--muted), #fff 10%);
+  transform: rotate(45deg);
+  transition: transform 0.14s ease;
+  flex: 0 0 auto;
+}
+.accordion__trigger[aria-expanded="true"]::after {
+  transform: rotate(-135deg);
+}
+.accordion__trigger:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.accordion__trigger:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: -3px;
+}
+.accordion__panel {
+  padding: 0 12px 12px;
+}
+.accordion__panel[hidden] {
+  display: none;
+}

@@ -1,0 +1,26 @@
+/* 카드: 비모달 팝오버 — .box__a11y-toggle, .box__popover */
+.box__a11y-toggle {
+  position: relative;
+  display: inline-block;
+}
+.box__popover[hidden] {
+  display: none;
+}
+.box__popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: min(360px, calc(100vw - 36px));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--card), #000 14%);
+  box-shadow: var(--shadow);
+  padding: 12px;
+}
+.box__popover-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}

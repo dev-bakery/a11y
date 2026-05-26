@@ -1,0 +1,104 @@
+/* 카드: 커스텀 드롭다운 — [data-dropdown], .box__a11y-dropdown */
+.box__a11y-dropdown {
+  max-width: 360px;
+}
+.box__a11y-dropdown > .text__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.box__dropdown-control {
+  position: relative;
+}
+.box__dropdown-control > .button {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--card), #000 12%);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  filter: none;
+}
+.box__dropdown-control > .button::after {
+  content: "";
+  flex-shrink: 0;
+  inline-size: 10px;
+  block-size: 10px;
+  border-inline-end: 2px solid var(--muted);
+  border-block-end: 2px solid var(--muted);
+  transform: rotate(45deg) translateY(-3px);
+  opacity: 0.85;
+}
+.box__dropdown-control > .button[aria-expanded="true"]::after {
+  transform: rotate(225deg) translateY(3px);
+}
+.box__dropdown-control > .button:hover {
+  background: color-mix(in oklab, var(--card), #000 6%);
+  filter: none;
+}
+.box__dropdown-control > .button:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 2px;
+}
+.text__value {
+  min-width: 0;
+}
+.list__dropdown[hidden] {
+  display: none;
+}
+.list__dropdown {
+  position: absolute;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--card), #000 10%);
+  box-shadow: var(--shadow);
+  max-height: 240px;
+  overflow: auto;
+}
+.list-item {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+}
+.list-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.list-item[aria-selected="true"] {
+  background: color-mix(in oklab, var(--primary), #000 55%);
+  color: #fff;
+}
+.list-item:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);
+  outline-offset: 0;
+}
+.dropdown__hint {
+  margin-top: 12px;
+  margin-bottom: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.dropdown__hint strong {
+  color: var(--text);
+  font-weight: 650;
+}

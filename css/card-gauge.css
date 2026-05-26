@@ -1,0 +1,99 @@
+/* 카드: 게이지·진행률 — .box__a11y-gauge, progress/meter, 커스텀 progressbar */
+.box__a11y-gauge {
+  max-width: 440px;
+  margin-bottom: 20px;
+}
+.box__a11y-gauge:last-child {
+  margin-bottom: 0;
+}
+.box__a11y-gauge > .text__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+progress.box__gauge-bar,
+meter.box__gauge-bar {
+  display: block;
+  width: 100%;
+  height: 16px;
+  vertical-align: middle;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--card), #fff 5%);
+}
+
+progress.box__gauge-bar::-webkit-progress-bar {
+  background: color-mix(in oklab, var(--card), #fff 5%);
+  border-radius: 999px;
+}
+progress.box__gauge-bar::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--primary-2), var(--primary));
+  border-radius: 999px;
+}
+progress.box__gauge-bar::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--primary-2), var(--primary));
+  border-radius: 999px;
+}
+
+div.box__gauge-bar {
+  display: block;
+  width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--card), #fff 5%);
+}
+div.box__gauge-bar .image__value {
+  display: block;
+  height: 100%;
+  width: 0;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary-2), var(--primary));
+  box-sizing: border-box;
+  transition: width 0.2s ease;
+}
+
+/* <meter> 사용 시(선택): card-gauge.css만 복사해도 동작 */
+meter.box__gauge-bar--meter::-webkit-meter-bar {
+  background: color-mix(in oklab, var(--card), #fff 5%);
+  border-radius: 999px;
+}
+meter.box__gauge-bar--meter::-webkit-meter-optimum-value {
+  background: linear-gradient(90deg, #2d8a5e, #3ecf8e);
+  border-radius: 999px;
+}
+meter.box__gauge-bar--meter::-webkit-meter-suboptimum-value {
+  background: linear-gradient(90deg, #b8860b, #e8c547);
+  border-radius: 999px;
+}
+meter.box__gauge-bar--meter::-webkit-meter-even-less-good-value {
+  background: linear-gradient(90deg, #a33b3b, #e85d5d);
+  border-radius: 999px;
+}
+
+meter.box__gauge-bar--meter::-moz-meter-bar {
+  border-radius: 999px;
+}
+meter.box__gauge-bar--meter:-moz-meter-optimum::-moz-meter-bar {
+  background: linear-gradient(90deg, #2d8a5e, #3ecf8e);
+}
+meter.box__gauge-bar--meter:-moz-meter-sub-optimum::-moz-meter-bar {
+  background: linear-gradient(90deg, #b8860b, #e8c547);
+}
+meter.box__gauge-bar--meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+  background: linear-gradient(90deg, #a33b3b, #e85d5d);
+}
+
+.box__gauge-live {
+  margin-top: 8px;
+  margin-bottom: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
