@@ -4,14 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>레이어팝업 접근성 예제</title>
-    <!-- 스타일: styles.css = 공통(css/00-base) + 위젯별 css/card-*.css (@import). 복사 가이드는 MODULES.md -->
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
     <header class="header">
-      <h1 class="h1">접근성 UI 예제</h1>
+      <h1 class="title__heading1">접근성 UI 예제</h1>
     </header>
 
     <main id="main" class="main">
@@ -231,8 +230,7 @@
 
     <!-- 딤드 있는 모달 -->
     <div id="modal-demo" class="box__a11y-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" hidden tabindex="-1">
-      <div class="box__modal-backdrop js-modal-backdrop"></div>
-      <div class="box__modal-panel" role="document">
+      <div class="box__modal-panel">
         <div class="box__modal-head">
           <h2 class="title__heading2" id="modalTitle">모달 제목</h2>
           <button class="icon-btn js-modal-close" type="button" aria-label="모달 닫기">×</button>

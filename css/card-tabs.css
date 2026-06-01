@@ -1,4 +1,3 @@
-/* 카드: 탭(role=tab) — .box__a11y-tab + [role=tablist] */
 .box__a11y-tab {
   border: 1px solid var(--line);
   border-radius: 16px;

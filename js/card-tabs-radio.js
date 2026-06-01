@@ -1,29 +1,26 @@
-/**
- * 라디오 탭 — 단독: HTML(.box__a11y-tab + .box__tabs-radio) + 이 파일 + css/card-tabs.css + css/card-tabs-radio.css + css/00-base.css
- * @see MODULES.md
- */
 (function () {
-  'use strict';
+  "use strict";
 
   function setHidden(el, hidden) {
-    if (hidden) el.setAttribute('hidden', '');
-    else el.removeAttribute('hidden');
+    if (hidden) el.setAttribute("hidden", "");
+    else el.removeAttribute("hidden");
   }
 
+  /** 라디오 그룹 + 패널: roving tabindex, 방향키는 포커스만, Enter/Space로 선택 */
   function initRadioTabs(root) {
     const inputs = Array.from(root.querySelectorAll('input[type="radio"][aria-controls]'));
     if (inputs.length === 0) return;
 
     function getPanelForInput(input) {
-      const id = input.getAttribute('aria-controls');
+      const id = input.getAttribute("aria-controls");
       return id ? document.getElementById(id) : null;
     }
 
+    /** checked 상태에 맞춰 연결 패널 hidden 토글 */
     function syncPanels() {
       for (const input of inputs) {
         const panel = getPanelForInput(input);
-        if (!panel) continue;
-        setHidden(panel, !input.checked);
+        if (panel) setHidden(panel, !input.checked);
       }
     }
 
@@ -38,6 +35,7 @@
       nextInput.focus();
     }
 
+    /** 라디오 선택 + 패널 갱신 */
     function activateInput(input) {
       if (!input.checked) input.checked = true;
       setRovingTabindex(input);
@@ -45,43 +43,46 @@
       syncPanels();
     }
 
-    const dirKeys = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End']);
-
     root.addEventListener(
-      'keydown',
+      "keydown",
       (e) => {
         const t = e.target;
-        if (!(t instanceof HTMLInputElement)) return;
-        if (t.type !== 'radio') return;
-        if (!inputs.includes(t)) return;
+        if (!(t instanceof HTMLInputElement) || t.type !== "radio" || !inputs.includes(t)) return;
 
         const idx = inputs.indexOf(t);
         if (idx === -1) return;
 
-        if (dirKeys.has(e.key)) {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
           e.preventDefault();
-          let nextIdx = idx;
-          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % inputs.length;
-          if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + inputs.length) % inputs.length;
-          if (e.key === 'Home') nextIdx = 0;
-          if (e.key === 'End') nextIdx = inputs.length - 1;
-          moveFocus(inputs[nextIdx]);
+          moveFocus(inputs[(idx + 1) % inputs.length]);
           return;
         }
-
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          e.preventDefault();
+          moveFocus(inputs[(idx - 1 + inputs.length) % inputs.length]);
+          return;
+        }
+        if (e.key === "Home") {
+          e.preventDefault();
+          moveFocus(inputs[0]);
+          return;
+        }
+        if (e.key === "End") {
+          e.preventDefault();
+          moveFocus(inputs[inputs.length - 1]);
+          return;
+        }
+        if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           activateInput(t);
         }
       },
-      true
+      true,
     );
 
-    root.addEventListener('change', (e) => {
+    root.addEventListener("change", (e) => {
       const t = e.target;
-      if (!(t instanceof HTMLInputElement)) return;
-      if (t.type !== 'radio') return;
-      if (!root.contains(t)) return;
+      if (!(t instanceof HTMLInputElement) || t.type !== "radio" || !root.contains(t)) return;
       syncPanels();
       setRovingTabindex(t);
     });
@@ -91,12 +92,8 @@
     syncPanels();
   }
 
-  const radioTabsRoots = [
-    ...new Set(
-      Array.from(document.querySelectorAll('.box__tabs-radio'))
-        .map((el) => el.closest('.box__a11y-tab'))
-        .filter(Boolean)
-    ),
-  ];
-  for (const root of radioTabsRoots) initRadioTabs(root);
+  for (const fieldset of document.querySelectorAll(".box__tabs-radio")) {
+    const root = fieldset.closest(".box__a11y-tab");
+    if (root) initRadioTabs(root);
+  }
 })();
