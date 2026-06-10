@@ -70,6 +70,21 @@ code {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
   padding: 16px;
 }
+.card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.card__head .title__heading2 {
+  margin-bottom: 0;
+}
+.card__head-actions {
+  margin-bottom: 0;
+  margin-left: auto;
+}
 
 .title__heading1 {
   margin: 0 0 8px;
@@ -101,6 +116,7 @@ code {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  margin-bottom: 12px;
 }
 
 .button {
@@ -113,6 +129,10 @@ code {
   font-weight: 650;
   cursor: pointer;
   box-shadow: 0 10px 20px rgba(91, 140, 255, 0.22);
+}
+a.button {
+  display: inline-block;
+  text-decoration: none;
 }
 .button:focus-visible {
   outline: 3px solid color-mix(in oklab, var(--primary), #fff 35%);

@@ -10,23 +10,33 @@
     });
   }
 
-  /** hidden 속성으로 표시/숨김 */
   function setHidden(el, hidden) {
     if (hidden) el.setAttribute("hidden", "");
     else el.removeAttribute("hidden");
   }
 
-  /** 모달 하나당 열기·닫기·포커스 트랩·ESC 처리 */
+  /** 모달을 제외한 body 직계 자식(스크립트 제외) — 열릴 때 inert 대상 */
+  function getInertRoots(modal) {
+    return Array.from(document.body.children).filter((el) => el !== modal && !(el instanceof HTMLScriptElement));
+  }
+
+  function setPageInert(modal, inert) {
+    for (const el of getInertRoots(modal)) {
+      if (inert) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    }
+  }
+
+  /** 모달 하나당 열기·닫기·inert·포커스 트랩·ESC 처리 */
   function createModalController(modal) {
     let lastFocused = null;
 
-    /** 첫 포커스 가능 요소(없으면 모달 루트)로 포커스 */
+    /** 첫 포커스 가능 요소로 포커스 */
     function focusFirst() {
-      const focusables = getFocusableElements(modal);
-      (focusables[0] || modal).focus();
+      getFocusableElements(modal)[0]?.focus();
     }
 
-    /** ESC 닫기, Tab/Shift+Tab 포커스 순환 */
+    /** ESC 닫기, Tab/Shift+Tab 모달 안 순환 */
     function onKeyDown(e) {
       if (e.key === "Escape") {
         e.stopPropagation();
@@ -37,18 +47,14 @@
       if (e.key !== "Tab") return;
 
       const focusables = getFocusableElements(modal);
-      if (focusables.length === 0) {
-        e.preventDefault();
-        modal.focus();
-        return;
-      }
+      if (focusables.length === 0) return;
 
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       const active = document.activeElement;
 
       if (e.shiftKey) {
-        if (active === first || active === modal) {
+        if (active === first) {
           e.preventDefault();
           last.focus();
         }
@@ -58,11 +64,11 @@
       }
     }
 
-    /** 모달 표시, 스크롤 잠금, 포커스 진입 */
     function open(triggerEl) {
       lastFocused = triggerEl || document.activeElement;
 
       setHidden(modal, false);
+      setPageInert(modal, true);
       document.body.style.overflow = "hidden";
       modal.addEventListener("keydown", onKeyDown);
 
@@ -71,11 +77,11 @@
       });
     }
 
-    /** 모달 숨김, 스크롤 복구, 열기 전 포커스 복원 */
     function close() {
       modal.removeEventListener("keydown", onKeyDown);
 
       setHidden(modal, true);
+      setPageInert(modal, false);
       document.body.style.overflow = "";
 
       if (lastFocused && typeof lastFocused.focus === "function") {
@@ -87,7 +93,6 @@
     return { open, close };
   }
 
-  /** 페이지의 모달마다 컨트롤러를 한 번만 붙임 */
   function bindModals() {
     for (const openBtn of document.querySelectorAll(".js-modal-open[aria-controls]")) {
       const modalId = openBtn.getAttribute("aria-controls");
@@ -100,7 +105,6 @@
 
   bindModals();
 
-  /** 열기·닫기 버튼·딤(패널 밖) 클릭 위임 */
   document.addEventListener("click", (e) => {
     const target = e.target;
     if (!(target instanceof Element)) return;

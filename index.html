@@ -15,7 +15,19 @@
 
     <main id="main" class="main">
       <section class="card">
-        <h2 class="title__heading2">레이어팝업 UI (딤드 모달 / 토글형)</h2>
+        <div class="card__head">
+          <h2 class="title__heading2">레이어팝업 UI (딤드 모달 / 토글형)</h2>
+          <div class="row card__head-actions">
+            <a class="button" href="https://stackblitz.com/edit/withastro-astro-yle7gkxj?file=src%2Fpages%2Findex.astro" target="_blank" rel="noreferrer">
+              JS 예제
+              <span class="for-a11y">(새 창)</span>
+            </a>
+            <a class="button button__dark" href="https://stackblitz.com/edit/a11y-layer-popup-react" target="_blank" rel="noreferrer">
+              React UI 예제
+              <span class="for-a11y">(새 창)</span>
+            </a>
+          </div>
+        </div>
         <p class="titie__sub">딤드 있는 모달 타입과 딤드 없는 토글(팝오버) 타입 두 가지 예제입니다.</p>
 
         <h3 class="title__heading3">1) 딤드 있는 모달 타입</h3>
@@ -229,7 +241,7 @@
     </main>
 
     <!-- 딤드 있는 모달 -->
-    <div id="modal-demo" class="box__a11y-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" hidden tabindex="-1">
+    <div id="modal-demo" class="box__a11y-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" hidden>
       <div class="box__modal-panel">
         <div class="box__modal-head">
           <h2 class="title__heading2" id="modalTitle">모달 제목</h2>
